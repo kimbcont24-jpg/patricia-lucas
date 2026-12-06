@@ -7,6 +7,14 @@
 <meta name="description" content="Patricia Lucas conduce congresos, actos institucionales y académicos, presta su voz a marcas y entrena a profesionales para hablar en público con seguridad.">
 <meta property="og:title" content="Patricia Lucas | La voz de tu evento">
 <meta property="og:description" content="Maestría de ceremonias, locución, oratoria y marca personal en República Dominicana.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://patricia-lucas.vercel.app/patricia-compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Patricia Lucas ante el micrófono en un acto institucional">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://patricia-lucas.vercel.app/patricia-compartir.jpg">
+<link rel="preload" as="image" href="patricia-portada.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -695,6 +703,32 @@ footer .wrap{align-items:center;padding-top:22px;padding-bottom:34px;border-top:
 .typed{background:linear-gradient(95deg,#FFD166,var(--rose) 45%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(255,176,0,.4))}
 .mega{background:linear-gradient(100deg,#fff 0%,#D6D2C8 30%,var(--rose) 55%,var(--orange) 80%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn.royal{background:var(--night);border-color:var(--night);color:#fff}
+/* Foto de marca de Patricia: en blanco y negro para que conviva con el negro, blanco y ámbar del sitio */
+.hero-photo{position:absolute;z-index:3;top:50%;right:calc(6% + (min(34vw,460px) - min(26vw,372px)) / 2);width:min(26vw,372px);transform:translateY(calc(-54% - var(--hs,0) * 40px));opacity:calc(1 - var(--hs,0) * 1.1);pointer-events:none}
+.hp-frame{position:relative;margin:0;aspect-ratio:3/4;border-radius:999px 999px 26px 26px;overflow:hidden;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 0 10px rgba(255,176,0,.10),0 50px 90px -30px rgba(242,106,27,.65);isolation:isolate}
+.hp-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.08) brightness(.96)}
+.hp-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 52%,rgba(11,11,12,.82)),radial-gradient(90% 60% at 80% 0%,rgba(255,176,0,.20),transparent 70%);pointer-events:none}
+.hp-frame figcaption{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:#fff}
+.hp-frame figcaption b{font:500 clamp(22px,2vw,30px)/1.05 var(--display);letter-spacing:-.01em}
+.hp-frame .onair{position:static;transform:none;display:inline-flex}
+.about-img img{filter:grayscale(1) contrast(1.06)}
+.about-img img{object-position:42% 30%}
+@media (min-width:981px){.hero-full .hs-eq{opacity:.55}.hero-full .hero-card{bottom:96px}}
+@media (min-width:981px) and (max-width:1180px){.hero-photo{width:min(24vw,300px);right:4%}.hero-title{max-width:11ch}}
+@media (max-width:980px){
+  .hero-photo{inset:0 0 auto 0;top:0;right:0;width:100%;height:min(74svh,640px);transform:none;opacity:1;z-index:0}
+  .hp-frame{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .hp-frame img{object-position:50% 0;filter:grayscale(1) contrast(1.08) brightness(.92)}
+  .hp-frame::after{background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,0) 20%,rgba(11,11,12,0) 44%,rgba(11,11,12,.88) 76%,#0B0B0C 100%)}
+  .hp-frame figcaption{display:none}
+  .js .hp-frame.rv{transform:none}
+  .hero-full .hero-tint{background:linear-gradient(180deg,rgba(11,11,12,0) 0%,rgba(11,11,12,0) 40%,rgba(11,11,12,.9) 64%,#0B0B0C 100%)}
+  .hero-full .hero-in{padding-top:min(44svh,380px)}
+  .hero-full .hero-title{font-size:clamp(44px,12vw,64px)}
+  .hero-full .hs-rings,.hero-full .hs-beam{opacity:.35}
+}
+@media (prefers-reduced-motion:reduce){.hero-photo{transform:translateY(-54%);opacity:1}}
+@media (prefers-reduced-motion:reduce) and (max-width:980px){.hero-photo{transform:none}}
 ::selection{background:var(--rose);color:var(--night)}
 @media (prefers-reduced-motion:reduce){
   .mani{height:auto}.mani-pin{position:relative;height:auto;padding:110px 0}
@@ -740,6 +774,7 @@ footer .wrap{align-items:center;padding-top:22px;padding-bottom:34px;border-top:
       <svg class="hs-rings" viewBox="0 0 600 600"><circle cx="300" cy="300" r="90"/><circle cx="300" cy="300" r="150"/><circle cx="300" cy="300" r="210"/><circle cx="300" cy="300" r="270"/></svg>
       <span class="hs-eq"><i style="animation-delay:-0.00s;animation-duration:1.00s"></i><i style="animation-delay:-0.31s;animation-duration:1.50s"></i><i style="animation-delay:-0.62s;animation-duration:1.20s"></i><i style="animation-delay:-0.93s;animation-duration:1.70s"></i><i style="animation-delay:-1.24s;animation-duration:1.40s"></i><i style="animation-delay:-0.25s;animation-duration:1.10s"></i><i style="animation-delay:-0.56s;animation-duration:1.60s"></i><i style="animation-delay:-0.87s;animation-duration:1.30s"></i><i style="animation-delay:-1.18s;animation-duration:1.00s"></i><i style="animation-delay:-0.19s;animation-duration:1.50s"></i><i style="animation-delay:-0.50s;animation-duration:1.20s"></i><i style="animation-delay:-0.81s;animation-duration:1.70s"></i><i style="animation-delay:-1.12s;animation-duration:1.40s"></i><i style="animation-delay:-0.13s;animation-duration:1.10s"></i><i style="animation-delay:-0.44s;animation-duration:1.60s"></i><i style="animation-delay:-0.75s;animation-duration:1.30s"></i><i style="animation-delay:-1.06s;animation-duration:1.00s"></i><i style="animation-delay:-0.07s;animation-duration:1.50s"></i><i style="animation-delay:-0.38s;animation-duration:1.20s"></i><i style="animation-delay:-0.69s;animation-duration:1.70s"></i><i style="animation-delay:-1.00s;animation-duration:1.40s"></i><i style="animation-delay:-0.01s;animation-duration:1.10s"></i><i style="animation-delay:-0.32s;animation-duration:1.60s"></i><i style="animation-delay:-0.63s;animation-duration:1.30s"></i><i style="animation-delay:-0.94s;animation-duration:1.00s"></i><i style="animation-delay:-1.25s;animation-duration:1.50s"></i><i style="animation-delay:-0.26s;animation-duration:1.20s"></i><i style="animation-delay:-0.57s;animation-duration:1.70s"></i></span></div>
     <span class="hero-tint" aria-hidden="true"></span><span class="hero-spot" aria-hidden="true"></span>
+    <div class="hero-photo"><figure class="hp-frame rv d2"><img src="patricia-portada.jpg" alt="Patricia Lucas ante el micrófono, conduciendo un acto institucional" width="700" height="934" fetchpriority="high" decoding="async"><figcaption><span class="onair"><i></i>Al aire</span><b>Patricia Lucas</b></figcaption></figure></div>
     <div class="wrap hero-in">
       <span class="eyebrow rv"><span class="live" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Maestra de ceremonias · Locutora · Oratoria</span>
       <h1 class="hero-title"><span class="split" data-split>La voz que hace memorable</span><br><span class="typed" id="typed" aria-live="polite">tu evento</span><span class="caret" aria-hidden="true"></span></h1>
@@ -1049,7 +1084,7 @@ footer .wrap{align-items:center;padding-top:22px;padding-bottom:34px;border-top:
   <!-- SOBRE -->
   <section class="block" id="sobre" style="padding-top:40px">
     <div class="wrap about">
-      <div class="about-media rv" data-scrub="through"><div class="about-img"><img src="poster7.jpg" alt="Patricia Lucas en un escenario"></div>
+      <div class="about-media rv" data-scrub="through"><div class="about-img"><img src="patricia-atril.jpg" alt="Patricia Lucas en el atril durante un acto institucional" width="900" height="1125" loading="lazy" decoding="async"></div>
         <span class="seal" aria-hidden="true"><svg class="ring" viewBox="0 0 200 200"><defs><path id="sealPath" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><text><textPath href="#sealPath" textLength="486" lengthAdjust="spacing">CEREMONIAS · LOCUCIÓN · ORATORIA · </textPath></text></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span></div>
       <div>
         <span class="eyebrow rv">Sobre Patricia</span>
