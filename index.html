@@ -7,7 +7,6 @@
 <meta name="description" content="Patricia Lucas conduce congresos, actos institucionales y académicos, presta su voz a marcas y entrena a profesionales para hablar en público con seguridad.">
 <meta property="og:title" content="Patricia Lucas | La voz de tu evento">
 <meta property="og:description" content="Maestría de ceremonias, locución, oratoria y marca personal en República Dominicana.">
-<meta property="og:image" content="hero-montaje.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -520,13 +519,6 @@ html{overflow-x:clip}
 .intro-k{font:800 11px var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
 @keyframes fx-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 
-/* Cursor con aro (solo ratón) */
-.cur{position:fixed;left:0;top:0;z-index:150;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid #fff;mix-blend-mode:difference;pointer-events:none;opacity:0;display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),opacity .3s,background .3s}
-.cur.on{opacity:1}
-.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(255,255,255,.14)}
-.cur span{font:800 10px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s}
-.cur.txt{width:92px;height:92px;margin:-46px 0 0 -46px;background:#fff;mix-blend-mode:normal;border-color:#fff}
-.cur.txt span{opacity:1;color:var(--night)}
 
 /* Botones: brillo que cruza */
 .btn{position:relative;overflow:hidden}
@@ -676,6 +668,17 @@ footer .wrap{align-items:center;padding-top:22px;padding-bottom:34px;border-top:
   .contact-bg{border-radius:calc(70px - var(--p,1) * 40px) calc(70px - var(--p,1) * 40px) 0 0}
   footer .wrap{padding-bottom:110px}
 }
+/* Portada sin video: escenario a oscuras con luz ámbar */
+.hero-stage{background:radial-gradient(70% 90% at 78% 30%,rgba(242,106,27,.34),transparent 62%),radial-gradient(50% 60% at 96% 96%,rgba(255,176,0,.26),transparent 70%),linear-gradient(180deg,#141312,#0B0B0C 60%);overflow:hidden}
+.hs-beam{position:absolute;top:-12%;width:22vw;height:125%;background:linear-gradient(180deg,rgba(255,200,90,.26),transparent 78%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sway 9s ease-in-out infinite;mix-blend-mode:screen}
+.hb1{left:50%}.hb2{left:66%;animation-duration:12s;animation-direction:reverse;opacity:.8}.hb3{left:81%;animation-duration:15s;opacity:.6}
+.hs-rings{position:absolute;right:-6%;top:50%;width:min(62vw,820px);transform:translateY(-50%);overflow:visible}
+.hs-rings circle{fill:none;stroke:rgba(255,176,0,.5);stroke-width:1;transform-box:fill-box;transform-origin:50% 50%;animation:hsring 6s ease-out infinite;opacity:0}
+.hs-rings circle:nth-child(2){animation-delay:1.5s}.hs-rings circle:nth-child(3){animation-delay:3s}.hs-rings circle:nth-child(4){animation-delay:4.5s}
+@keyframes hsring{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.hs-eq{position:absolute;right:6%;top:50%;width:min(34vw,460px);height:min(30vh,260px);transform:translateY(-50%);display:flex;align-items:center;gap:7px}
+.hs-eq i{flex:1;height:100%;border-radius:6px;background:linear-gradient(180deg,#FFD166,var(--rose) 45%,var(--orange));transform-origin:50% 50%;animation:eq 1.2s ease-in-out infinite}
+@media (max-width:980px){.hs-eq{right:8%;left:8%;width:auto;top:auto;bottom:200px;height:90px;transform:none;opacity:.28}.hs-rings{right:-40%;width:130vw;opacity:.6}.hs-beam{width:46vw}.hb1{left:10%}.hb2{left:40%}.hb3{left:66%}}
 /* ===== Paleta negro, blanco y ámbar: texto oscuro sobre ámbar, naranja profundo sobre blanco ===== */
 .btn.rose,.hc-go,.acc-item.active .acc-chip,.seal,.band.b-rose,.tone-chips button[aria-pressed="true"],.tone-chips button[aria-pressed="true"] small,.nc-ic svg,.acc-cta:hover,.totop:hover i{color:var(--night)}
 .seal svg.ring text{fill:var(--night)}
@@ -693,13 +696,12 @@ footer .wrap{align-items:center;padding-top:22px;padding-bottom:34px;border-top:
 .mega{background:linear-gradient(100deg,#fff 0%,#D6D2C8 30%,var(--rose) 55%,var(--orange) 80%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn.royal{background:var(--night);border-color:var(--night);color:#fff}
 ::selection{background:var(--rose);color:var(--night)}
-.cur.txt span{color:var(--night)}
 @media (prefers-reduced-motion:reduce){
   .mani{height:auto}.mani-pin{position:relative;height:auto;padding:110px 0}
   .js .fx-words .w{opacity:1}
   .hero-in,.hero-bg,.contact-bg,.mega,.about-img img{transform:none;opacity:1}
   .js .course.rv,.js .course.rv.in{transform:none}
-  .intro,.cur{display:none}
+  .intro{display:none}
 }
 </style>
 </head>
@@ -734,9 +736,10 @@ footer .wrap{align-items:center;padding-top:22px;padding-bottom:34px;border-top:
 <main id="inicio">
   <!-- HERO -->
   <section class="hero hero-full">
-    <video class="hero-bg" id="heroBg" src="hero-montaje.mp4" poster="hero-montaje.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="hero-bg hero-stage" aria-hidden="true"><span class="hs-beam hb1"></span><span class="hs-beam hb2"></span><span class="hs-beam hb3"></span>
+      <svg class="hs-rings" viewBox="0 0 600 600"><circle cx="300" cy="300" r="90"/><circle cx="300" cy="300" r="150"/><circle cx="300" cy="300" r="210"/><circle cx="300" cy="300" r="270"/></svg>
+      <span class="hs-eq"><i style="animation-delay:-0.00s;animation-duration:1.00s"></i><i style="animation-delay:-0.31s;animation-duration:1.50s"></i><i style="animation-delay:-0.62s;animation-duration:1.20s"></i><i style="animation-delay:-0.93s;animation-duration:1.70s"></i><i style="animation-delay:-1.24s;animation-duration:1.40s"></i><i style="animation-delay:-0.25s;animation-duration:1.10s"></i><i style="animation-delay:-0.56s;animation-duration:1.60s"></i><i style="animation-delay:-0.87s;animation-duration:1.30s"></i><i style="animation-delay:-1.18s;animation-duration:1.00s"></i><i style="animation-delay:-0.19s;animation-duration:1.50s"></i><i style="animation-delay:-0.50s;animation-duration:1.20s"></i><i style="animation-delay:-0.81s;animation-duration:1.70s"></i><i style="animation-delay:-1.12s;animation-duration:1.40s"></i><i style="animation-delay:-0.13s;animation-duration:1.10s"></i><i style="animation-delay:-0.44s;animation-duration:1.60s"></i><i style="animation-delay:-0.75s;animation-duration:1.30s"></i><i style="animation-delay:-1.06s;animation-duration:1.00s"></i><i style="animation-delay:-0.07s;animation-duration:1.50s"></i><i style="animation-delay:-0.38s;animation-duration:1.20s"></i><i style="animation-delay:-0.69s;animation-duration:1.70s"></i><i style="animation-delay:-1.00s;animation-duration:1.40s"></i><i style="animation-delay:-0.01s;animation-duration:1.10s"></i><i style="animation-delay:-0.32s;animation-duration:1.60s"></i><i style="animation-delay:-0.63s;animation-duration:1.30s"></i><i style="animation-delay:-0.94s;animation-duration:1.00s"></i><i style="animation-delay:-1.25s;animation-duration:1.50s"></i><i style="animation-delay:-0.26s;animation-duration:1.20s"></i><i style="animation-delay:-0.57s;animation-duration:1.70s"></i></span></div>
     <span class="hero-tint" aria-hidden="true"></span><span class="hero-spot" aria-hidden="true"></span>
-    <button class="hero-pause" id="heroPause" type="button" aria-label="Pausar video de fondo" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path class="ip" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="iy" d="M7 4.5l12 7.5-12 7.5z"/></svg></button>
     <div class="wrap hero-in">
       <span class="eyebrow rv"><span class="live" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Maestra de ceremonias · Locutora · Oratoria</span>
       <h1 class="hero-title"><span class="split" data-split>La voz que hace memorable</span><br><span class="typed" id="typed" aria-live="polite">tu evento</span><span class="caret" aria-hidden="true"></span></h1>
@@ -1372,23 +1375,7 @@ footer .wrap{align-items:center;padding-top:22px;padding-bottom:34px;border-top:
         heroEl.style.setProperty('--sy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); });
     }
 
-    /* Cursor con aro + botones con imán */
     if (fine && !reduce) {
-      var cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<span>Abrir</span>';
-      document.body.appendChild(cur);
-      var cx = 0, cy = 0, tx = 0, ty = 0, moving = false;
-      document.addEventListener('pointermove', function(e){ if (e.pointerType !== 'mouse') return; if (e.clientX + e.clientY < 3) return; tx = e.clientX; ty = e.clientY; cur.classList.add('on');
-        var t = e.target, closed = t.closest && t.closest('.acc-item:not(.active)');
-        cur.classList.toggle('txt', !!closed);
-        cur.classList.toggle('big', !closed && !!(t.closest && t.closest('a,button,.need-card,[role=button]')));
-        if (!moving) { moving = true; requestAnimationFrame(follow); } }, {passive:true});
-      document.addEventListener('pointerleave', function(){ cur.classList.remove('on'); });
-      var follow = function(){ cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
-        if (Math.abs(tx - cx) + Math.abs(ty - cy) > .3) requestAnimationFrame(follow); else moving = false; };
-      document.querySelectorAll('.btn.rose,.btn.white,.btn.royal,.hero-card').forEach(function(b){
-        b.addEventListener('pointermove', function(e){ var r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * .28).toFixed(1) + 'px'; });
-        b.addEventListener('pointerleave', function(){ b.style.translate = ''; });
-      });
       /* Cursos: inclinación 3D */
       document.querySelectorAll('.course').forEach(function(card){
         card.addEventListener('pointerenter', function(){ card.classList.add('tilt'); });
